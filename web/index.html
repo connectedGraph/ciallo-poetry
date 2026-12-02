@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciallo 古诗生成器 · ciallo～(∠・ω&lt; )⌒★</title>
+<meta name="description" content="把 37 万篇开源古诗词改写成 ciallo～(∠・ω< )⌒★。">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#random">
+    <span class="logo">cia</span><span class="logo2">llo</span>
+    <span class="kao">～(∠・ω&lt; )⌒★</span>
+  </a>
+  <div class="topbar-right">
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="random">随机抽</button>
+      <button class="tab" data-view="gallery">画廊</button>
+      <button class="tab" data-view="play">自己写一句</button>
+    </nav>
+    <button class="icon-btn theme-btn" id="themeToggle" aria-label="切换主题" title="切换主题"></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 随机 ============ -->
+  <section class="view active" id="view-random">
+    <div class="intro">
+      <h1>我欲乘风归去，又恐<span class="cia">Cia</span><span class="llo">llo</span><span class="kao">～(∠・ω&lt; )⌒★</span>玉宇</h1>
+    </div>
+
+    <div class="stage">
+      <article class="big-card" id="bigCard" tabindex="0" role="button" aria-label="点一下复制，回车再抽一句"></article>
+
+      <div class="stage-bar">
+        <button class="icon-btn primary draw-btn" id="deckMore" aria-label="抽一句" title="抽一句">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/>
+            <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/>
+            <path d="m18 14 4 4-4 4"/>
+          </svg>
+        </button>
+        <div class="chips" id="filterChips"></div>
+      </div>
+    </div>
+
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><b id="statDocs">—</b><span>篇语料</span></div>
+      <div class="stat"><b id="statHits">—</b><span>句可替换</span></div>
+      <div class="stat"><b id="statNames">—</b><span>位诗人</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 画廊 ============ -->
+  <section class="view" id="view-gallery">
+    <div class="view-head">
+      <h2>画廊</h2>
+      <p class="sub">默认成词优先，点卡片复制</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="搜诗句、诗人、篇名…（支持拼音首字母）" autocomplete="off">
+      <div class="toolbar-group" id="sortGroup">
+        <button class="pill active" data-sort="score">成词优先</button>
+        <button class="pill" data-sort="heat">热度</button>
+        <button class="pill" data-sort="short">短句优先</button>
+        <button class="pill" data-sort="random">随机</button>
+      </div>
+    </div>
+    <div class="toolbar toolbar-2">
+      <div class="toolbar-group" id="genreGroup">
+        <button class="pill active" data-genre="">全部</button>
+        <button class="pill" data-genre="诗">诗</button>
+        <button class="pill" data-genre="词">词</button>
+        <button class="pill" data-genre="曲">曲</button>
+        <button class="pill" data-genre="诗经">诗经</button>
+        <button class="pill" data-genre="楚辞">楚辞</button>
+      </div>
+      <div class="toolbar-group" id="dynastyGroup">
+        <button class="pill active" data-dynasty="">全部朝代</button>
+        <button class="pill" data-dynasty="唐">唐</button>
+        <button class="pill" data-dynasty="宋">宋</button>
+        <button class="pill" data-dynasty="元">元</button>
+        <button class="pill" data-dynasty="先秦">先秦</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="load-more-wrap">
+      <button class="icon-btn" id="btnMore" aria-label="再多看一些" title="再多看一些">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </button>
+      <span class="counter" id="counter"></span>
+    </div>
+
+    <div class="sources">
+      <div class="src">
+        <b>chinese-poetry / chinese-poetry</b>
+        <span>MIT · 37 万篇唐宋诗 + 宋词 + 元曲</span>
+        <a href="https://github.com/chinese-poetry/chinese-poetry" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="src">
+        <b>古诗文网</b>
+        <span>名句榜单，仅作人工核对</span>
+        <a href="https://www.gushiwen.cn/mingjus/" target="_blank" rel="noopener">gushiwen.cn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 生成器 ============ -->
+  <section class="view" id="view-play">
+    <div class="view-head">
+      <h2>自己写一句</h2>
+      <p class="sub">粘贴任意中文，它自己会挑地方下手</p>
+    </div>
+
+    <div class="pg">
+      <div class="pg-input">
+        <textarea id="pgText" rows="8" spellcheck="false">我欲乘风归去，又恐琼楼玉宇。
+一点寒芒先到，随后枪出如龙。
+欲穷千里目，更上一层楼。
+问君能有几多愁，恰似一江春水向东流。</textarea>
+        <div class="pg-actions">
+          <button class="icon-btn primary" id="btnRun" aria-label="ciallo 化" title="ciallo 化">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>
+              <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btnSample" aria-label="填回示例" title="填回示例">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+          <label class="switch">
+            <input type="checkbox" id="pgFull">
+            <span>全部替换（每个合格字都换）</span>
+          </label>
+        </div>
+      </div>
+      <div class="pg-output" id="pgOutput"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>ciallo～(∠・ω&lt; )⌒★</span>
+  <span class="dot">·</span>
+  <span>纯娱乐项目</span>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
