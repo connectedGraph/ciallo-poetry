@@ -5,6 +5,8 @@
 把 37 万篇开源古诗词扫一遍，找出所有能改成 `ciallo～(∠・ω< )⌒★` 的句子。
 配一个能逛、能随机抽的网页。
 
+**在线试玩：<https://connectedgraph.github.io/ciallo-poetry/>**
+
 纯娱乐。
 
 ---
@@ -66,6 +68,9 @@
 ./serve.sh          # 起服务并打开浏览器（默认 8788）
 PORT=9000 ./serve.sh
 ```
+
+线上版由 GitHub Actions 发布（`.github/workflows/pages.yml`）：
+push 到 `main` 就把 `web/` 整个目录发到 Pages，纯静态，不需要服务端。
 
 页面是顶部 tab 切换的三个视图（不再是一条长页）：
 
