@@ -58,6 +58,32 @@ PORT=9000 ./serve.sh
 
 ---
 
+## 随机句 API
+
+词池也可以直接当接口用：`python3 api.py`（默认 `0.0.0.0:8801`，纯标准库，不依赖框架）。
+
+```
+GET /api/random                        随机一句
+GET /api/random?count=5                一次抽多句（上限 20）
+GET /api/random?genre=词&dynasty=宋     按体裁、朝代、作者过滤
+GET /api/random?min=0.9                只要音系分 ≥ 0.9 的
+GET /api/random?format=text            返回纯文本
+GET /api/stats                         语料统计
+GET /api/health                        健康检查
+```
+
+```console
+$ curl 'http://127.0.0.1:8801/api/random?format=text'
+金丸落飞鸟，夜入Ciallo～(∠・ω< )⌒★卧。
+—— 唐 · 李白《少年子》
+```
+
+JSON 模式返回 `line`（原句）、`text`（替换后）、`title`、`author`、`dynasty`、`genre`、`pair`、`span`、`score`、`url` 等字段；CORS 全开，限流 120 次/分钟/IP。`./serve.sh` 的 8788 端口也挂着同一套路由，调前端时不用另开进程。
+
+GitHub Pages 是纯静态的，线上不跑这个服务，要公网调用需把 `api.py` 部署到自己的机器。
+
+---
+
 ## 语料
 
 | 来源 | 许可 | 用途 |
@@ -80,6 +106,7 @@ ciallo-poetry/
 │   ├── build_matches.py    # 全量扫描 + 打分
 │   └── curate.py           # 导出前端数据
 ├── web/                    # 纯静态前端（无框架、无构建）
+├── api.py                  # 随机句 API（独立进程，也可挂在 serve.py 上）
 ├── serve.py / serve.sh     # 本地服务（静态 + /api/analyze）
 └── install.sh
 ```
