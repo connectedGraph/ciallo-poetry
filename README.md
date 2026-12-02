@@ -15,7 +15,7 @@
 大家好呀！Ciallo～(∠・ω< )⌒★！
 闲着没事，我把 37 万篇开源古诗词全扫了一遍，就为了干一件大事：把里面所有能强行谐音成 Ciallo～(∠・ω< )⌒★ 的句子全揪出来！顺手还做了个能瞎逛、能抽卡的网页。
 
-**在线试玩：<https://connectedgraph.github.io/ciallo-poetry/>**
+<a href="https://connectedgraph.github.io/ciallo-poetry/"><img src="docs/play.svg" alt="ciallo" height="44"></a>
 
 纯娱乐。
 

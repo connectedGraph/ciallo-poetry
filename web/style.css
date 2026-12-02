@@ -11,9 +11,9 @@
   --llo: #6dd3ff;
   --kao: #ffd166;
   --acc: #a78bfa;
-  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-  --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "SimSun", "STSong", ui-serif, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Roboto, system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --r: 14px;
 }
 
@@ -1399,4 +1399,76 @@ code {
     gap: .5rem;
   }
   .about-link svg { width: 1.1rem; height: 1.1rem; }
+}
+
+/* ================================================================
+   2026-12-02 手机端与系统字体
+   ================================================================ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-x: none;
+}
+
+/* 触屏上 hover 会粘在刚点过的元素上，一并抹平 */
+@media (hover: none) {
+  .icon-btn:hover { background: var(--card); color: var(--fg-dim); border-color: var(--line); }
+  .icon-btn.primary:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cia) 82%, #000), color-mix(in srgb, var(--acc) 72%, #000));
+    filter: none;
+  }
+  .big-card:hover { border-color: var(--line); box-shadow: none; }
+  .chip:hover, .pill:hover { color: var(--fg-dim); border-color: var(--line); }
+  .chip.active:hover, .pill.active:hover { color: var(--fg); }
+  .about-link:hover { background: var(--card); border-color: var(--line); }
+}
+
+/* 双击不缩放 */
+button, .tab, .chip, .pill, .about-link { touch-action: manipulation; }
+
+/* 大卡点击即复制，长按不弹选字菜单 */
+.big-card {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (max-width: 620px) {
+  /* 刘海屏 / 底部手势条安全区 */
+  .topbar {
+    padding-top: max(.75rem, env(safe-area-inset-top));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .view {
+    padding: 2rem max(1.1rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
+  }
+
+  .toast { bottom: calc(1.4rem + env(safe-area-inset-bottom)); }
+
+  /* 搜索框不小于 16px，iOS 聚焦时不会把页面放大 */
+  #search { font-size: 16px; }
+
+  /* 标题两行时让断行均匀 */
+  #view-random .intro h1 { text-wrap: balance; }
+
+  /* 触控目标抬高 */
+  .icon-btn, .theme-btn { width: 2.6rem; height: 2.6rem; }
+  .chip { min-height: 2rem; padding-top: .3rem; padding-bottom: .3rem; }
+  .pill { min-height: 2.1rem; }
+  .tab { padding-top: .48rem; padding-bottom: .48rem; }
+
+  .sources .src { flex-direction: column; align-items: flex-start; gap: .3rem; }
+}
+
+/* 横屏矮视口：把首屏压扁，别让卡片顶出屏幕 */
+@media (max-height: 480px) and (orientation: landscape) {
+  .view { padding-top: 1.2rem; }
+  .big-card { min-height: 170px; }
 }
