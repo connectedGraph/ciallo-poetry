@@ -75,8 +75,9 @@
 
 ```bash
 ./install.sh        # 幂等：建 venv、下语料与词表、跑全流水线（首次约 6 分钟）
-./serve.sh          # 起服务并打开浏览器（默认 8788）
+./serve.sh          # 起服务并打开浏览器（默认 8788），已含下方的 API
 PORT=9000 ./serve.sh
+python3 api.py      # 只跑随机 API（默认 8801）
 ```
 
 线上版由 GitHub Actions 发布（`.github/workflows/pages.yml`）：
@@ -90,6 +91,60 @@ push 到 `main` 就把 `web/` 整个目录发到 Pages，纯静态，不需要�
 
 规则和样例只在 README 和 `pipeline/test_samples.py` 里，不放 landing ——
 那是开发时反推出来的东西，摆在首页反而让人摸不着头脑。
+
+---
+
+## API
+
+`api.py` 把 pool 包成随机句接口，纯标准库，不依赖 Flask：
+
+```bash
+python3 api.py                   # 0.0.0.0:8801
+curl 'http://127.0.0.1:8801/api/random?count=1'
+```
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/random` | 随机一句 |
+| `GET /api/random?count=3` | 一次抽 3 句（上限 20） |
+| `GET /api/random?genre=词&dynasty=宋&author=苏轼` | 按体裁 / 朝代 / 作者筛 |
+| `GET /api/random?min=0.9` | 只要音系分 ≥ 0.9 的 |
+| `GET /api/random?format=text` | 纯文本，适合 curl |
+| `GET /api/stats` | 语料统计 |
+| `GET /api/health` | 健康检查 |
+
+```json
+{
+  "count": 1,
+  "pool": 60000,
+  "items": [
+    {
+      "id": "034a0a94bef3",
+      "line": "金丸落飞鸟，夜入琼楼卧。",
+      "text": "金丸落飞鸟，夜入Ciallo～(∠・ω< )⌒★卧。",
+      "title": "少年子",
+      "author": "李白",
+      "dynasty": "唐",
+      "genre": "诗",
+      "pair": "琼楼",
+      "span": 0,
+      "score": 0.985,
+      "url": "https://connectedgraph.github.io/ciallo-poetry/"
+    }
+  ]
+}
+```
+
+`format=text` 直接给一行：
+
+```
+金丸落飞鸟，夜入Ciallo～(∠・ω< )⌒★卧。
+—— 唐 · 李白《少年子》
+```
+
+CORS 全开，限流 120 次/分钟/IP；参数非法时回退默认值，过滤后为空回 404。
+`./serve.sh` 的 8788 端口也挂了同一套路由，改前端时不用另开进程。
+GitHub Pages 是纯静态，线上没有这层 API——要公网可用得把它单独跑在一台机器上。
 
 ---
 
@@ -115,6 +170,7 @@ ciallo-poetry/
 │   ├── build_matches.py    # 全量扫描 + 打分
 │   └── curate.py           # 导出前端数据
 ├── web/                    # 纯静态前端（无框架、无构建）
-├── serve.py / serve.sh     # 本地服务（静态 + /api/analyze）
+├── api.py                  # 随机句 API（独立进程，也挂在 serve.py 上）
+├── serve.py / serve.sh     # 本地服务（静态 + /api/random + /api/analyze）
 └── install.sh
 ```
