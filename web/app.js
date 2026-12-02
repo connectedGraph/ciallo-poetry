@@ -7,8 +7,10 @@ const VIEWS = ["random", "gallery", "about"];
 const state = {
   pool: [],          // 随机池（精简）
   gallery: [],       // 画廊
+  hot: [],           // 常见名句
   meta: null,
   sort: "score",
+  scope: "",
   genre: "",
   dynasty: "",
   q: "",
@@ -60,13 +62,53 @@ function toast(msg) {
   el._t = setTimeout(() => el.classList.remove("on"), 1800);
 }
 
-async function copy(text) {
+/** 写入剪贴板：先同步 execCommand（用户手势内最稳），不行再退回异步 API。 */
+async function writeClipboard(text) {
   try {
-    await navigator.clipboard.writeText(text);
-    toast("已复制");
-  } catch {
-    toast("复制失败，请手动选中");
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    if (ok) return true;
+  } catch {}
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+async function copy(text) {
+  toast((await writeClipboard(text)) ? "已复制" : "复制失败，请手动选中");
+}
+
+/** 无放回随机抽 n 条。 */
+function pickSome(rows, n) {
+  const pool = rows.slice();
+  const out = [];
+  while (out.length < n && pool.length) {
+    out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   }
+  return out;
+}
+
+function quoteBlock(r) {
+  const src = [r.dynasty, r.author].filter(Boolean).join(" · ");
+  return `${r.text}\n—— ${src}《${r.title}》`;
+}
+
+async function copyQuotes(rows, n) {
+  if (!rows.length) return toast("这里还没有可复制的句子");
+  const picked = pickSome(rows, n);
+  const ok = await writeClipboard(picked.map(quoteBlock).join("\n\n"));
+  toast(ok ? `已复制 ${picked.length} 句` : "复制失败，请手动选中");
 }
 
 /* ------------------------------------------------------------ 视图切换 */
@@ -103,14 +145,16 @@ async function loadJSON(path) {
 
 async function boot() {
   try {
-    const [meta, pool, gallery] = await Promise.all([
+    const [meta, pool, gallery, hot] = await Promise.all([
       loadJSON("./data/meta.json"),
       loadJSON("./data/pool.json"),
       loadJSON("./data/gallery.json"),
+      loadJSON("./data/hot.json").catch(() => []),
     ]);
     state.meta = meta;
     state.pool = pool;
     state.gallery = gallery;
+    state.hot = hot;
   } catch (e) {
     console.error(e);
     $("#heroStats").innerHTML =
@@ -215,6 +259,7 @@ function setupDraw() {
   });
   setupChips();
   drawCard();
+  $("#copyHundred").onclick = () => copyQuotes(deckPool(), 100);
 }
 
 function deckPool() {
@@ -274,13 +319,27 @@ function setupGallery() {
     renderGallery(true);
   };
 
+  $("#scopeGroup").onclick = (e) => {
+    const b = e.target.closest(".pill");
+    if (!b) return;
+    state.scope = b.dataset.scope;
+    $$("#scopeGroup .pill").forEach((x) => x.classList.toggle("active", x === b));
+    renderGallery(true);
+  };
+
+  $("#copyGroup").onclick = (e) => {
+    const b = e.target.closest(".pill");
+    if (!b) return;
+    copyQuotes(filtered(), Number(b.dataset.copy));
+  };
+
   $("#btnMore").onclick = () => renderGallery(false);
 }
 
 const PAGE = 36;
 
 function filtered() {
-  let rows = state.gallery;
+  let rows = state.scope === "hot" ? state.hot : state.gallery;
   if (state.genre) rows = rows.filter((r) => r.genre === state.genre);
   if (state.dynasty) rows = rows.filter((r) => r.dynasty === state.dynasty);
   if (state.q) {

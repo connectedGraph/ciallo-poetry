@@ -9,7 +9,7 @@ echo "=== 1. 八句验收 ==="
 
 echo
 echo "=== 2. 前端数据 ==="
-for f in web/data/pool.json web/data/gallery.json web/data/meta.json; do
+for f in web/data/pool.json web/data/gallery.json web/data/hot.json web/data/meta.json; do
   [ -s "$f" ] && echo "  OK  $f  $(du -h "$f" | cut -f1)" || echo "  MISSING $f"
 done
 

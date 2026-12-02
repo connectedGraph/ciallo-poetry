@@ -348,6 +348,22 @@ code {
 }
 
 .toolbar-2 { margin-bottom: 1.6rem; }
+.toolbar-scope { margin-bottom: .7rem; }
+
+.group-label { color: var(--fg-faint); font-size: .78rem; align-self: center; }
+
+.bulk-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1.1rem;
+  color: var(--fg-faint);
+  font-size: .8rem;
+}
+
+.bulk-copy .icon-btn { width: 2.2rem; height: 2.2rem; }
+.bulk-copy .icon-btn svg { width: .95rem; height: .95rem; }
 
 #search {
   flex: 1;
@@ -446,13 +462,16 @@ code {
 
 .load-more-wrap {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 2rem;
+  gap: .55rem;
+  margin: 2.6rem 0 3.6rem;
 }
 
-.counter { color: var(--fg-faint); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.load-more-wrap .icon-btn { width: 2.9rem; height: 2.9rem; }
+.load-more-wrap .icon-btn svg { width: 1.1rem; height: 1.1rem; }
+
+.counter { color: var(--fg-faint); font-size: .8rem; font-variant-numeric: tabular-nums; }
 
 /* ---------------- playground ---------------- */
 
@@ -595,6 +614,8 @@ code {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
 }
 
 .src {
@@ -1263,22 +1284,68 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.1rem;
-  flex-wrap: wrap;
+  gap: .6rem;
+  flex-wrap: nowrap;
+  max-width: 100%;
 }
 
 .draw-btn {
-  width: 3.3rem;
-  height: 3.3rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--acc) 70%, #000);
 }
 
 .draw-btn svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.18rem;
+  height: 1.18rem;
   stroke-width: 2;
 }
 
-.stage-bar .chips { margin-top: 0; }
+.draw-btn:active { transform: scale(.94); }
+
+/* 体裁选择：胶囊容器，和抽句按钮同高 */
+.stage-bar .chips {
+  display: flex;
+  align-items: center;
+  gap: .08rem;
+  margin: 0;
+  padding: .24rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stage-bar .chips::-webkit-scrollbar { display: none; }
+
+.stage-bar .chip {
+  border: 0;
+  background: transparent;
+  color: var(--fg-dim);
+  height: 2.08rem;
+  padding: 0 .7rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: .8rem;
+  white-space: nowrap;
+  flex: none;
+  transition: background .15s, color .15s;
+}
+
+.stage-bar .chip:hover { color: var(--fg); }
+
+.stage-bar .chip.active {
+  background: color-mix(in srgb, var(--acc) 17%, var(--card-hi));
+  color: var(--fg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 6%, transparent);
+}
 
 #view-random .intro h1 {
   font-size: clamp(1.35rem, 2.3vw, 1.9rem);
@@ -1312,9 +1379,12 @@ code {
   .bc-foot { font-size: .74rem; padding-top: .7rem; }
 
   .stage { gap: 1rem; }
-  .draw-btn { width: 3rem; height: 3rem; }
-  .draw-btn svg { width: 1.2rem; height: 1.2rem; }
-  .stage-bar { gap: .8rem; }
+  .stage-bar { gap: .45rem; }
+  .draw-btn { width: 2.5rem; height: 2.5rem; }
+  .draw-btn svg { width: 1.08rem; height: 1.08rem; }
+
+  .stage-bar .chips { padding: .2rem; }
+  .stage-bar .chip { height: 1.98rem; padding: 0 .62rem; font-size: .76rem; }
 
   #view-random .intro { margin-bottom: 1rem; }
   #view-random .intro h1 { font-size: clamp(1.08rem, 4.9vw, 1.34rem); }
