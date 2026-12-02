@@ -1544,66 +1544,98 @@ button, .tab, .chip, .pill, .about-link { touch-action: manipulation; }
 }
 
 /* ================================================================
-   2026-12-02 抽句控制条：新拟态（Neumorphism）
+   2026-12-02 立体质感：柔和投影 + 受光边
    ================================================================ */
 
 :root {
-  --nm-hi: rgba(255, 255, 255, .12);
-  --nm-lo: rgba(0, 0, 0, .8);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, .24), 0 10px 24px -18px rgba(0, 0, 0, .55);
+  --elev-2: 0 2px 8px rgba(0, 0, 0, .3), 0 24px 48px -28px rgba(0, 0, 0, .65);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .05);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --nm-hi: #ffffff;
-    --nm-lo: rgba(168, 158, 138, .38);
+    --elev-1: 0 1px 2px rgba(90, 78, 56, .05), 0 10px 24px -18px rgba(90, 78, 56, .26);
+    --elev-2: 0 2px 8px rgba(90, 78, 56, .07), 0 24px 48px -28px rgba(90, 78, 56, .3);
+    --edge: inset 0 1px 0 #fff;
   }
 }
 
 :root[data-theme="light"] {
-  --nm-hi: #ffffff;
-  --nm-lo: rgba(168, 158, 138, .38);
+  --elev-1: 0 1px 2px rgba(90, 78, 56, .05), 0 10px 24px -18px rgba(90, 78, 56, .26);
+  --elev-2: 0 2px 8px rgba(90, 78, 56, .07), 0 24px 48px -28px rgba(90, 78, 56, .3);
+  --edge: inset 0 1px 0 #fff;
 }
 
-/* 整条：从背景里凸出来的胶囊 */
+/* 大卡：浮在页面上的纸片 */
+.big-card {
+  box-shadow: var(--elev-1), var(--edge);
+}
+
+.big-card:hover {
+  box-shadow: var(--elev-2), var(--edge);
+}
+
+/* 画廊卡片 */
+.card {
+  box-shadow: var(--elev-1), var(--edge);
+}
+
+.card:hover {
+  box-shadow: var(--elev-2), var(--edge);
+}
+
+/* 关于页与来源卡 */
+.about-item,
+.src {
+  box-shadow: var(--elev-1), var(--edge);
+}
+
+/* 顶栏：滚动时和内容分层 */
+.topbar {
+  box-shadow: 0 1px 0 var(--line), 0 12px 32px -28px rgba(0, 0, 0, .55);
+}
+
+/* 控制条：胶囊 + 主按钮 */
 .stage-bar {
   gap: .5rem;
   padding: .34rem .6rem .34rem .34rem;
   background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow:
-    -5px -5px 12px var(--nm-hi),
-    6px 8px 18px var(--nm-lo),
-    inset 0 1px 0 rgba(255, 255, 255, .05);
+  box-shadow: var(--elev-1), var(--edge);
 }
 
-/* 抽句按钮：凸起圆钮，按下变凹 */
 .draw-btn,
 .draw-btn.primary {
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  background: var(--card);
-  color: var(--acc);
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cia) 86%, #000),
+    color-mix(in srgb, var(--acc) 82%, #000)
+  );
   box-shadow:
-    -3px -3px 7px var(--nm-hi),
-    3px 3px 7px var(--nm-lo);
+    0 10px 20px -12px color-mix(in srgb, var(--acc) 80%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .3);
 }
 
 .draw-btn.primary:hover {
-  background: var(--card);
-  color: var(--cia);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cia) 92%, #000),
+    color-mix(in srgb, var(--acc) 88%, #000)
+  );
   filter: none;
 }
 
 .draw-btn:active,
 .draw-btn.primary:active {
-  transform: none;
-  box-shadow:
-    inset -2px -2px 5px var(--nm-hi),
-    inset 2px 2px 5px var(--nm-lo);
+  transform: translateY(1px) scale(.97);
 }
 
-/* 体裁：融进胶囊，选中的一枚凹进去 */
 .stage-bar .chips {
   gap: .1rem;
   padding: 0;
@@ -1621,14 +1653,15 @@ button, .tab, .chip, .pill, .about-link { touch-action: manipulation; }
   box-shadow: none;
 }
 
-.stage-bar .chip:hover { color: var(--fg); }
+.stage-bar .chip:hover {
+  color: var(--fg);
+  background: var(--card-hi);
+}
 
 .stage-bar .chip.active {
-  background: var(--card);
+  background: color-mix(in srgb, var(--acc) 14%, var(--card-hi));
   color: var(--fg);
-  box-shadow:
-    inset -2px -2px 5px var(--nm-hi),
-    inset 2px 2px 5px var(--nm-lo);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 34%, transparent);
 }
 
 @media (max-width: 620px) {
@@ -1645,4 +1678,25 @@ button, .tab, .chip, .pill, .about-link { touch-action: manipulation; }
     padding: 0 .64rem;
     font-size: .76rem;
   }
+}
+
+/* 小部件也用同一套层叠关系 */
+.tabs {
+  box-shadow: var(--elev-1);
+}
+
+.icon-btn {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+
+.about-link {
+  box-shadow: var(--elev-1);
+}
+
+.toast {
+  box-shadow: var(--elev-2);
+}
+
+#search {
+  box-shadow: var(--elev-1);
 }
