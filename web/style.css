@@ -1542,3 +1542,107 @@ button, .tab, .chip, .pill, .about-link { touch-action: manipulation; }
   .view { padding-top: 1.2rem; }
   .big-card { min-height: 170px; }
 }
+
+/* ================================================================
+   2026-12-02 抽句控制条：新拟态（Neumorphism）
+   ================================================================ */
+
+:root {
+  --nm-hi: rgba(255, 255, 255, .12);
+  --nm-lo: rgba(0, 0, 0, .8);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --nm-hi: #ffffff;
+    --nm-lo: rgba(168, 158, 138, .38);
+  }
+}
+
+:root[data-theme="light"] {
+  --nm-hi: #ffffff;
+  --nm-lo: rgba(168, 158, 138, .38);
+}
+
+/* 整条：从背景里凸出来的胶囊 */
+.stage-bar {
+  gap: .5rem;
+  padding: .34rem .6rem .34rem .34rem;
+  background: var(--card);
+  border-radius: 999px;
+  box-shadow:
+    -5px -5px 12px var(--nm-hi),
+    6px 8px 18px var(--nm-lo),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* 抽句按钮：凸起圆钮，按下变凹 */
+.draw-btn,
+.draw-btn.primary {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: var(--card);
+  color: var(--acc);
+  box-shadow:
+    -3px -3px 7px var(--nm-hi),
+    3px 3px 7px var(--nm-lo);
+}
+
+.draw-btn.primary:hover {
+  background: var(--card);
+  color: var(--cia);
+  filter: none;
+}
+
+.draw-btn:active,
+.draw-btn.primary:active {
+  transform: none;
+  box-shadow:
+    inset -2px -2px 5px var(--nm-hi),
+    inset 2px 2px 5px var(--nm-lo);
+}
+
+/* 体裁：融进胶囊，选中的一枚凹进去 */
+.stage-bar .chips {
+  gap: .1rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.stage-bar .chip {
+  height: 2.2rem;
+  padding: 0 .82rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-dim);
+  box-shadow: none;
+}
+
+.stage-bar .chip:hover { color: var(--fg); }
+
+.stage-bar .chip.active {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow:
+    inset -2px -2px 5px var(--nm-hi),
+    inset 2px 2px 5px var(--nm-lo);
+}
+
+@media (max-width: 620px) {
+  .stage-bar {
+    gap: .38rem;
+    padding: .3rem .5rem .3rem .3rem;
+  }
+
+  .draw-btn,
+  .draw-btn.primary { width: 2.45rem; height: 2.45rem; }
+
+  .stage-bar .chip {
+    height: 1.98rem;
+    padding: 0 .64rem;
+    font-size: .76rem;
+  }
+}
