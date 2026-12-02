@@ -1,7 +1,7 @@
 /* Ciallo 古诗生成器 —— 前端逻辑（无依赖） */
 
 const KAOMOJI = ["～(∠・ω< )⌒★", "～(∠・ω< )⌒☆"];
-const VIEWS = ["random", "gallery", "play"];
+const VIEWS = ["random", "gallery", "about"];
 
 
 const state = {
@@ -123,7 +123,6 @@ async function boot() {
   setupTabs();
   setupDraw();
   setupGallery();
-  setupPlayground();
 }
 
 function fillHero() {
@@ -338,82 +337,6 @@ function renderGallery(reset) {
   if (!rows.length) {
     grid.innerHTML = '<p class="pg-empty">没有匹配的句子，换个条件试试。</p>';
   }
-}
-
-/* ------------------------------------------------------------ 生成器 */
-
-async function setupPlayground() {
-  $("#btnSample").onclick = () => {
-    $("#pgText").value = `我欲乘风归去，又恐琼楼玉宇。
-一点寒芒先到，随后枪出如龙。
-欲穷千里目，更上一层楼。
-问君能有几多愁，恰似一江春水向东流。`;
-  };
-  $("#btnRun").onclick = runPlayground;
-  $("#pgFull").onchange = runPlayground;
-  setTimeout(runPlayground, 50);
-}
-
-async function runPlayground() {
-  const text = $("#pgText").value.trim();
-  const out = $("#pgOutput");
-  if (!text) {
-    out.innerHTML = '<p class="pg-empty">输入一点中文再试试。</p>';
-    return;
-  }
-  const full = $("#pgFull").checked;
-  out.innerHTML = '<p class="pg-empty">计算中…</p>';
-  try {
-    const r = await fetch("./api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, mode: full ? "full" : "match" }),
-    });
-    if (!r.ok) throw new Error(r.status);
-    renderPlayground(await r.json());
-  } catch (e) {
-    out.innerHTML =
-      '<p class="pg-empty">接口不可用（静态预览模式）。用 <code>./serve.sh</code> 启动完整服务后，这里可以逐字标注。</p>';
-  }
-}
-
-function renderPlayground(data) {
-  const out = $("#pgOutput");
-  if (!data.items || !data.items.length) {
-    out.innerHTML = '<p class="pg-empty">没有可以替换的字。</p>';
-    return;
-  }
-  const box = document.createElement("div");
-  for (const it of data.items) {
-    const div = document.createElement("div");
-    div.className = "pg-line";
-    const cands = (it.options || [])
-      .map(
-        (o) =>
-          `<div class="pg-cand"><span class="t">${esc(o.kind)}</span><span>${colored(o.text)}</span></div>`
-      )
-      .join("");
-    div.innerHTML = `
-      <div class="pg-src">${esc(it.text)}</div>
-      <div class="pg-out">${colored(it.rendered)}</div>
-      ${cands}
-      ${annotHTML(it.cells)}`;
-    box.appendChild(div);
-  }
-  out.innerHTML = "";
-  out.appendChild(box);
-}
-
-function annotHTML(cells) {
-  if (!cells || !cells.length) return "";
-  const parts = cells.map((c) => {
-    let cls = "";
-    if (c.cia === 1) cls = "cia";
-    else if (c.llo === 1) cls = "llo";
-    const title = c.cia ? `声母 ${c.pinyin} · 可作 Cia` : c.llo ? `声母 ${c.pinyin} · 可作 llo` : c.pinyin;
-    return `<span class="ch ${cls}" title="${esc(title)}">${esc(c.ch)}<span class="py">${esc(c.pinyin || "")}</span></span>`;
-  });
-  return `<div class="annot">${parts.join("")}</div>`;
 }
 
 /* ------------------------------------------------------------ 启动 */

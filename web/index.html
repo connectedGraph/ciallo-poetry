@@ -18,7 +18,7 @@
     <nav class="tabs" id="tabs">
       <button class="tab active" data-view="random">随机抽</button>
       <button class="tab" data-view="gallery">画廊</button>
-      <button class="tab" data-view="play">自己写一句</button>
+      <button class="tab" data-view="about">关于</button>
     </nav>
     <button class="icon-btn theme-btn" id="themeToggle" aria-label="切换主题" title="切换主题"></button>
   </div>
@@ -112,39 +112,38 @@
     </div>
   </section>
 
-  <!-- ============ 生成器 ============ -->
-  <section class="view" id="view-play">
+  <!-- ============ 关于 ============ -->
+  <section class="view" id="view-about">
     <div class="view-head">
-      <h2>自己写一句</h2>
-      <p class="sub">粘贴任意中文，它自己会挑地方下手</p>
+      <h2>关于</h2>
+      <p class="sub">把 37 万篇开源古诗词改成 ciallo～(∠・ω&lt; )⌒★</p>
     </div>
 
-    <div class="pg">
-      <div class="pg-input">
-        <textarea id="pgText" rows="8" spellcheck="false">我欲乘风归去，又恐琼楼玉宇。
-一点寒芒先到，随后枪出如龙。
-欲穷千里目，更上一层楼。
-问君能有几多愁，恰似一江春水向东流。</textarea>
-        <div class="pg-actions">
-          <button class="icon-btn primary" id="btnRun" aria-label="ciallo 化" title="ciallo 化">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>
-              <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
-            </svg>
-          </button>
-          <button class="icon-btn" id="btnSample" aria-label="填回示例" title="填回示例">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-          </button>
-          <label class="switch">
-            <input type="checkbox" id="pgFull">
-            <span>全部替换（每个合格字都换）</span>
-          </label>
+    <div class="about">
+      <p class="about-lead">一行里左边有 <span class="cia">c / ch / q</span> 声母的字、右边有 <span class="llo">l</span> 声母的字，就把它换掉：相邻合成 <b>Ciallo</b>，隔开写成 <b>Cia…llo</b>。声母只是门槛，韵母和声调还会再算一遍像不像。</p>
+
+      <div class="about-grid">
+        <div class="about-item">
+          <b>语料</b>
+          <p>chinese-poetry（MIT），唐宋诗、宋词、元曲、诗经、楚辞，共 36.5 万篇。</p>
+        </div>
+        <div class="about-item">
+          <b>筛选</b>
+          <p>全量扫一遍，音系分 0.65 以上的 16.8 万句进池子，成词和名家优先。</p>
+        </div>
+        <div class="about-item">
+          <b>性质</b>
+          <p>纯娱乐，只做声母替换的文字游戏，不修改、不重新分发语料本身。</p>
         </div>
       </div>
-      <div class="pg-output" id="pgOutput"></div>
+
+      <a class="about-link" href="https://github.com/connectedGraph/ciallo-poetry" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+          <path d="M9 18c-4.51 2-5-2-7-2"/>
+        </svg>
+        <span>github.com/connectedGraph/ciallo-poetry</span>
+      </a>
     </div>
   </section>
 
