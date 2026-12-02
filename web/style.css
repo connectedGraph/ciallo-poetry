@@ -736,14 +736,14 @@ code {
 .brand {
   display: inline-flex;
   align-items: baseline;
-  gap: .05rem;
+  gap: .2rem;
   text-decoration: none;
   font-family: var(--mono);
   font-size: 1.05rem;
   letter-spacing: .02em;
 }
 
-.brand .kao { margin-left: .4rem; font-size: .66em; vertical-align: .1em; }
+.brand .kao { margin-left: .34rem; font-size: .66em; vertical-align: .1em; }
 
 .tabs {
   display: flex;
