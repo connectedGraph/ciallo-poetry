@@ -1,4 +1,14 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="Ciallo～(∠・ω< )⌒★" width="420">
+</p>
+
 # ciallo-poetry · 古诗词 ciallo 生成器
+
+<p align="center">
+  <a href="https://connectedgraph.github.io/ciallo-poetry/">
+    <img src="docs/screenshot.png" alt="ciallo 古诗生成器：我欲乘风归去，又恐 Ciallo 玉宇" width="820">
+  </a>
+</p>
 
 > 我欲乘风归去，又恐 **Ciallo**～(∠・ω< )⌒★ 玉宇
 
